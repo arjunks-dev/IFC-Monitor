@@ -1,0 +1,23 @@
+## Build artifacts
+bin/
+obj/
+publish/
+
+## IDE
+.vs/
+*.user
+*.suo
+
+## Logs
+Logs/
+IFCLogs/
+*.rtf
+*.RTF
+
+## Runtime/config with environment-specific data (never commit real IPs/paths)
+config.json
+TimingProfiles.json
+
+## OS
+Thumbs.db
+Desktop.ini

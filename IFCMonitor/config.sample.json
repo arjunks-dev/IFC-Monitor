@@ -1,0 +1,45 @@
+{
+  "ScanIntervalMinutes": 5,
+  "ConnectionCheckIntervalSeconds": 5,
+  "ConnectionWaitSeconds": 30,
+  "KillWaitSeconds": 5,
+  "RetryCount": 1,
+  "DialogMonitorTimeoutSeconds": 10,
+  "CpuSampleIntervalMs": 250,
+  "CpuIdleThresholdPercent": 2.0,
+  "CpuIdleRequiredSeconds": 2.0,
+  "VerifyUiHealth": false,
+  "UiHealthTimeoutSeconds": 20,
+  "UiHealthCheckIntervalSeconds": 2,
+  "VerifyProtocolHealth": true,
+  "ProtocolHealthTimeoutMs": 5000,
+  "ProtocolHealthRetryCount": 5,
+  "ProtocolHealthRetryDelayMs": 1000,
+  "MonitorProtocolWakeAttempts": 3,
+  "PropertyScanDelaySeconds": 15,
+  "Properties": [
+    {
+      "Name": "Property One",
+      "Ip": "192.0.2.10",
+      "Port": 5001,
+      "ExpectedConnections": 2,
+      "ExecutablePath": "D:\\Fidelio\\IFC8\\Ifc8.exe",
+      "XmlConfigPath": "D:\\Fidelio\\IFC8\\P1\\Ifc8Config_XML.xml",
+      "HealthCheckPort": 5505,
+      "HealthCheckUseLocalHost": true,
+      "InterfaceFamily": "PO"
+    },
+    {
+      "Name": "Property Two",
+      "Ip": "192.0.2.11",
+      "Port": 5001,
+      "ExpectedConnections": 1,
+      "ExecutablePath": "D:\\Fidelio\\IFC8\\Ifc8.exe",
+      "XmlConfigPath": "D:\\Fidelio\\IFC8\\P2\\Ifc8Config_XML.xml",
+      "ExpectedGreenIndicators": 6,
+      "HealthCheckPort": 5506,
+      "HealthCheckUseLocalHost": true,
+      "InterfaceFamily": "PO"
+    }
+  ]
+}

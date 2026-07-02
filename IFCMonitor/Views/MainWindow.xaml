@@ -1,0 +1,220 @@
+<Window x:Class="IFCMonitor.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="IFC Monitor"
+        Width="1280"
+        Height="860"
+        MinWidth="960"
+        MinHeight="640"
+        Background="{StaticResource AppBackgroundBrush}"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Rectangle Width="120"
+                           Height="40"
+                           Margin="0,0,16,0"
+                           RenderOptions.BitmapScalingMode="HighQuality">
+                    <Rectangle.Fill>
+                        <SolidColorBrush Color="White" />
+                    </Rectangle.Fill>
+                    <Rectangle.OpacityMask>
+                        <ImageBrush ImageSource="pack://application:,,,/Assets/logo.png"
+                                    Stretch="Uniform" />
+                    </Rectangle.OpacityMask>
+                </Rectangle>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="IFC Monitor"
+                               Style="{StaticResource HeaderTextStyle}" />
+                    <TextBlock Text="Sun Siyam Resorts — TCP &amp; XML link health for IFC8"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               Margin="0,4,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel DockPanel.Dock="Right"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                <Button Content="{Binding LockButtonLabel}"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding ToggleLockCommand}"
+                        ToolTip="Lock or unlock restart actions (PIN required)" />
+                <Button Content="Refresh"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Command="{Binding RefreshCommand}"
+                        IsEnabled="{Binding IsUiLocked, Converter={StaticResource InverseBooleanConverter}}" />
+                <Button Content="Timing"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding OpenTimingDashboardCommand}"
+                        IsEnabled="{Binding IsUiLocked, Converter={StaticResource InverseBooleanConverter}}" />
+                <Button Content="Settings"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding OpenSettingsCommand}"
+                        IsEnabled="{Binding IsUiLocked, Converter={StaticResource InverseBooleanConverter}}" />
+            </StackPanel>
+        </DockPanel>
+
+        <TextBlock Grid.Row="1"
+                   Text="{Binding LockStatusMessage}"
+                   Foreground="{StaticResource SecondaryTextBrush}"
+                   Margin="0,0,0,8" />
+
+        <Border Grid.Row="2"
+                Style="{StaticResource CardStyle}"
+                Margin="8,0,8,12"
+                Padding="16,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Next Scan"
+                               Style="{StaticResource LabelTextStyle}" />
+                    <TextBlock Text="{Binding NextScanCountdown}"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource AccentBrush}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Last Scan"
+                               Style="{StaticResource LabelTextStyle}" />
+                    <TextBlock Text="{Binding LastScanDisplay}"
+                               Style="{StaticResource ValueTextStyle}"
+                               Margin="0" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Scan Status"
+                               Style="{StaticResource LabelTextStyle}" />
+                    <TextBlock x:Name="ScanStatusText"
+                               Style="{StaticResource ValueTextStyle}"
+                               Text="Idle"
+                               Margin="0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="3"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding PropertyCards}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel IsItemsHost="True" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}"
+                                Width="360"
+                                MinHeight="360">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0" Margin="0,0,0,12">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontSize="18"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource PrimaryTextBrush}" />
+                                        <TextBlock Text="{Binding StatusMessage}"
+                                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,4,0,0" />
+                                    </StackPanel>
+
+                                    <Border HorizontalAlignment="Right"
+                                            VerticalAlignment="Top"
+                                            Padding="10,4"
+                                            CornerRadius="12"
+                                            Background="{Binding Status, Converter={StaticResource StatusToBrushConverter}}">
+                                        <TextBlock Text="{Binding Status, Converter={StaticResource StatusToTextConverter}}"
+                                                   Foreground="White"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="12" />
+                                    </Border>
+                                </Grid>
+
+                                <Border Grid.Row="1"
+                                        Height="4"
+                                        CornerRadius="2"
+                                        Margin="0,0,0,12"
+                                        Background="{Binding Status, Converter={StaticResource StatusToBrushConverter}}" />
+
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                        <TextBlock Text="PID" Style="{StaticResource LabelTextStyle}" />
+                                        <TextBlock Text="{Binding ProcessIdDisplay}" Style="{StaticResource ValueTextStyle}" />
+
+                                        <TextBlock Text="Connections" Style="{StaticResource LabelTextStyle}" />
+                                        <TextBlock Style="{StaticResource ValueTextStyle}">
+                                            <Run Text="{Binding ConnectionCount}" />
+                                            <Run Text="/" Foreground="{StaticResource SecondaryTextBrush}" />
+                                            <Run Text="{Binding ExpectedConnections}" />
+                                        </TextBlock>
+
+                                        <TextBlock Text="Local XML Port" Style="{StaticResource LabelTextStyle}" />
+                                        <TextBlock Text="{Binding LocalXmlPortDisplay}" Style="{StaticResource ValueTextStyle}" />
+
+                                        <TextBlock Text="Restarts Today" Style="{StaticResource LabelTextStyle}" />
+                                        <TextBlock Text="{Binding RestartCountToday}" Style="{StaticResource ValueTextStyle}" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                        <TextBlock Text="Last Check" Style="{StaticResource LabelTextStyle}" />
+                                        <TextBlock Text="{Binding LastCheckDisplay}" Style="{StaticResource ValueTextStyle}" />
+
+                                        <TextBlock Text="Last Restart" Style="{StaticResource LabelTextStyle}" />
+                                        <TextBlock Text="{Binding LastRestartDisplay}" Style="{StaticResource ValueTextStyle}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Grid.Row="3"
+                                            Orientation="Horizontal"
+                                            HorizontalAlignment="Right"
+                                            Margin="0,8,0,0">
+                                    <Button Content="View Log"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            Command="{Binding ViewLogCommand}" />
+                                    <Button Content="Test Restart"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            Command="{Binding TestRestartCommand}"
+                                            IsEnabled="{Binding RestrictedActionsEnabled}" />
+                                    <Button Content="Restart"
+                                            Style="{StaticResource PrimaryButtonStyle}"
+                                            Command="{Binding RestartCommand}"
+                                            IsEnabled="{Binding RestrictedActionsEnabled}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Window>
+

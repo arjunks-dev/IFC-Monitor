@@ -1,0 +1,66 @@
+<Window x:Class="IFCMonitor.Views.XmlHealthResultWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="XML Link Check"
+        Width="520"
+        Height="360"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="False"
+        Topmost="True"
+        Background="{StaticResource AppBackgroundBrush}">
+    <Border Style="{StaticResource CardStyle}" Margin="16">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="TitleText"
+                       Style="{StaticResource HeaderTextStyle}"
+                       FontSize="18"
+                       Margin="0,0,0,8" />
+
+            <StackPanel Grid.Row="1" Margin="0,0,0,12">
+                <TextBlock x:Name="StatusText"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource PrimaryTextBrush}" />
+                <TextBlock x:Name="PortText"
+                           Style="{StaticResource LabelTextStyle}"
+                           Margin="0,6,0,0" />
+                <TextBlock x:Name="AttemptText"
+                           Style="{StaticResource LabelTextStyle}"
+                           Margin="0,2,0,0" />
+            </StackPanel>
+
+            <Border Grid.Row="2"
+                    Background="#FF141A22"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="10"
+                    Margin="0,0,0,12">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="ResponseText"
+                               FontFamily="Consolas"
+                               FontSize="12"
+                               Foreground="{StaticResource PrimaryTextBrush}"
+                               TextWrapping="Wrap" />
+                </ScrollViewer>
+            </Border>
+
+            <DockPanel Grid.Row="3">
+                <TextBlock x:Name="AutoCloseText"
+                           Foreground="{StaticResource SecondaryTextBrush}"
+                           VerticalAlignment="Center" />
+                <Button Content="Close"
+                        DockPanel.Dock="Right"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="Close_OnClick" />
+            </DockPanel>
+        </Grid>
+    </Border>
+</Window>

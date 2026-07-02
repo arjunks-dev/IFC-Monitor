@@ -1,0 +1,38 @@
+<Window x:Class="IFCMonitor.Views.PinUnlockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Unlock IFC Monitor"
+        Width="360"
+        Height="220"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AppBackgroundBrush}">
+    <Border Style="{StaticResource CardStyle}" Margin="20">
+        <StackPanel>
+            <TextBlock Text="Enter PIN to unlock"
+                       Style="{StaticResource HeaderTextStyle}"
+                       FontSize="18"
+                       Margin="0,0,0,12" />
+            <PasswordBox x:Name="PinBox"
+                         MaxLength="8"
+                         Padding="10"
+                         FontSize="18"
+                         KeyDown="PinBox_OnKeyDown" />
+            <TextBlock x:Name="ErrorText"
+                       Foreground="#FFFF6B6B"
+                       Margin="0,8,0,0"
+                       Visibility="Collapsed" />
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Margin="0,16,0,0">
+                <Button Content="Cancel"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="Cancel_OnClick" />
+                <Button Content="Unlock"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Click="Unlock_OnClick"
+                        IsDefault="True" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
